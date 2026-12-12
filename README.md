@@ -1,2 +1,4 @@
-# study-assistant-rag
-A RAG-based study assistant that answers questions from my own course materials (Thai &amp; English), generates quizzes, and tracks weak topics over time.
+# Study Assistant (RAG)
+ผู้ช่วยทบทวนบทเรียนจากเอกสารเรียนของตัวเอง ถามคำถามได้ สร้างข้อสอบ และจำว่าเรื่องไหนตอบผิดบ่อย
+
+🚧 กำลังพัฒนา
