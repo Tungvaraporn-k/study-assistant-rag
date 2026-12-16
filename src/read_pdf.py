@@ -4,7 +4,8 @@ reader = PdfReader("data/mechanics.pdf")
 
 print("จำนวณหน้า:", len(reader.pages))
 
-first_page = reader.pages[0]
-text = first_page.extract_text() #ดึงตัวหนังสือออกจากหน้า
-
-print(text)
+for page_number in range(5):
+    page = reader.pages[page_number]
+    text = page.extract_text()
+    print("==== หน้า", page_number, "====")
+    print("จำนวณตัวอักษร:",len(text))
