@@ -1,4 +1,7 @@
 from pypdf import PdfReader
+from google import genai
+
+client = genai.Client()
 
 #เปิดไฟล์
 reader = PdfReader("data/mechanics.pdf")
@@ -25,15 +28,33 @@ def search(word):
     return results[:3]
 
 #--------------ถามคำค้นวนซ้ำเรื่อยๆ------------------
+def ask_ai(question, top):
+    context = ""
+    for count, page in top:
+        for item in pages_data:
+            if item["page"] == page:
+                context += "\n[หน้า " + str(page) + "]\n" + item["text"]
+
+    interaction = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input="ตอบจากเนื้อหานี้เท่านั้น และบอกเลขหน้า\n"
+              + context + "\nคำถาม: " + question
+    )
+    return interaction.output_text
+
+
 while True:
     word = input("ค้นหาคำว่า (กด Enter เพื่อออก): ")
     if word == "":
         break
 
     top = search(word)
-#--------------ผลลัพธ์------------------
     if len(top) == 0:
         print("ไม่เจอคำนี้")
+        continue
 
     for count, page in top:
         print("หน้า", page, "เจอ", count, "ครั้ง")
+
+    question = input("ถามอะไรเกี่ยวกับคำนี้: ")
+    print(ask_ai(question, top))
